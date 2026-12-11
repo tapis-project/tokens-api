@@ -1,6 +1,4 @@
 cryptography
 python-dateutil
-tapipy==1.8.4
+# tapipy/tapisservice come from tapis/flaskbase (26.4.0); do not pin them here.
 jwcrypto
-make
-poetry

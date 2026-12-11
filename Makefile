@@ -15,8 +15,11 @@ cwd=$(shell pwd)
 
 # ----- build images
 
+# make test FLASKBASE_TAG=latest -> build on a local tapis/flaskbase (default: Dockerfile's pin)
+FLASKBASE_TAG ?=
+
 build.api:
-	cd $(cwd); touch service.log; chmod a+w service.log; docker build -t tapis/$(api)-api .;
+	cd $(cwd); touch service.log; chmod a+w service.log; docker build $(if $(FLASKBASE_TAG),--build-arg FLASKBASE_TAG=$(FLASKBASE_TAG)) -t tapis/$(api)-api .;
 
 build.test:
 	cd $(cwd); docker build -t tapis/$(api)-api-tests -f Dockerfile-tests .;
